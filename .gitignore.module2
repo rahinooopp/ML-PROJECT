@@ -1,0 +1,6 @@
+# Module 2: add these lines to the repo's .gitignore
+.model_cache/
+backend/modules/module2_text/weights/*.bin
+backend/modules/module2_text/weights/*.pt
+__pycache__/
+.pytest_cache/
