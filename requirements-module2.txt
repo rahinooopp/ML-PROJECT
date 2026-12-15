@@ -1,0 +1,9 @@
+# Module 2 (text scam detector) runtime requirements. INFERENCE ONLY: no bitsandbytes, no captum, no sklearn.
+# The adapter was trained and checked on Colab with torch 2.14, transformers 5.x and peft 0.21+.
+# Notebook 08 rewrites this file with the exact versions of the environment that produced the weights.
+# Windows CPU laptop: install torch from the CPU index first:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4
+transformers>=5.0
+peft>=0.21
+sentencepiece
+numpy

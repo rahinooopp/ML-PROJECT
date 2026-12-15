@@ -1,0 +1,55 @@
+{
+ "adapter_file": "adapter_model.safetensors",
+ "adapter_sha256": "45fc35adccf5bd613d09e0ec37927eaa6ddfe1d8468209f953113a1d39bd5438",
+ "run_name": "xlmr_lora16_len256_head_seeded_seed42",
+ "config": {
+  "module_name": "module_2_text",
+  "top_k_details": "10",
+  "explain_min_p": "0.3",
+  "prob_decimals": "6",
+  "max_chars": "50000",
+  "url_token": "[URL]",
+  "base_model": "xlm-roberta-base",
+  "max_length": "256",
+  "lora_r": "16",
+  "lora_alpha": "32",
+  "lora_dropout": "0.05",
+  "lora_target_modules": "('query', 'value')",
+  "lora_target_regex": "None",
+  "num_labels": "2",
+  "seed": "42",
+  "learning_rate": "0.0002",
+  "weight_decay": "0.01",
+  "warmup_ratio": "0.06",
+  "max_epochs": "3",
+  "early_stop_patience": "99",
+  "batch_size": "16",
+  "grad_accum_steps": "2",
+  "eval_every_steps": "200",
+  "min_arabic_share_train": "0.25",
+  "ig_n_steps": "20",
+  "weights_dir": "/content/drive/MyDrive/SentinelLens-Platform/backend/modules/module2_text/weights",
+  "model_cache_dir": "/content/drive/MyDrive/SentinelLens-Platform/.model_cache"
+ },
+ "data_table_hash": "1981763fb222853f44cf14b9ffecc96db79c15379d85142df9b63fb6b5b9dbe4",
+ "git_commit": "d1fca3921602af7f0d5a3c39885ff659316b81bb",
+ "date": "2026-12-12T17:41:59+00:00",
+ "n_holdout": 1959,
+ "label_counts_by_lang": {
+  "ar": {
+   "0": 121,
+   "1": 54
+  },
+  "latin": {
+   "0": 1111,
+   "1": 664
+  },
+  "mixed": {
+   "0": 8,
+   "1": 1
+  }
+ },
+ "max_length": 256,
+ "truncation": "head",
+ "serving_dtype": "float32"
+}

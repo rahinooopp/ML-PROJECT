@@ -1,4 +1,8 @@
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.pytest_cache/
+.model_cache/
 **/data/*
+backend/modules/module2_text/weights/*.bin
+backend/modules/module2_text/weights/*.pt
