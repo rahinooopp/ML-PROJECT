@@ -6,3 +6,4 @@ __pycache__/
 **/data/*
 backend/modules/module2_text/weights/*.bin
 backend/modules/module2_text/weights/*.pt
+outputs visuals/

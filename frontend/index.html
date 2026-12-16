@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelLens | Multi-Modal AI Threat Detection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">SL</div>
+      <div>
+        <h1>SentinelLens Platform</h1>
+        <p>Multi-Modal Cyber Threat Intelligence & Conformal Fusion</p>
+      </div>
+    </div>
+    <div id="apiStatusBadge" class="status-badge status-offline">
+      <span class="dot"></span>
+      <span id="apiStatusText">Checking Backend...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel input-panel">
+      <div class="panel-header">
+        <h2>Threat Inspection Console</h2>
+        <div class="preset-group">
+          <button type="button" class="btn-preset" data-preset="safe">Safe Sample</button>
+          <button type="button" class="btn-preset" data-preset="attack">Multi-Modal Attack</button>
+          <button type="button" class="btn-preset" data-preset="ambiguous">Ambiguous Case</button>
+          <button type="button" class="btn-preset btn-clear" data-preset="clear">Clear</button>
+        </div>
+      </div>
+
+      <form id="scanForm">
+        <div class="form-group">
+          <label for="urlInput">
+            <span class="mod-tag">Module 3</span> Target URL
+          </label>
+          <input
+            type="text"
+            id="urlInput"
+            placeholder="e.g., http://192.168.1.50/update/paypal/login.exe"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="textInput">
+            <span class="mod-tag">Module 2</span> Email / Message Content
+          </label>
+          <textarea
+            id="textInput"
+            rows="4"
+            placeholder="Paste suspicious email body, SMS, or message text here..."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="csvInput">
+            <span class="mod-tag">Module 1</span> Network Traffic Flows (CSV / KDD Format)
+          </label>
+          <div class="file-drop-area" id="fileDropArea">
+            <input type="file" id="csvInput" accept=".csv,.txt" />
+            <span id="fileNameDisplay">Optional: Upload network flow CSV file for intrusion detection</span>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <label class="checkbox-label">
+            <input type="checkbox" id="explainCheck" checked />
+            <span>Enable Explainable AI (XAI) Attributions</span>
+          </label>
+          <button type="submit" id="submitBtn" class="btn-primary">
+            Analyze Threat
+          </button>
+        </div>
+      </form>
+
+      <div id="errorBanner" class="error-banner hidden"></div>
+    </section>
+
+    <section id="resultsSection" class="results-grid hidden">
+      <div class="panel verdict-card">
+        <div class="card-top">
+          <span class="section-label">Module 5 • Master Brain Decision</span>
+          <span id="latencyBadge" class="latency-badge">0 ms</span>
+        </div>
+
+        <div class="verdict-main">
+          <div>
+            <h2 id="finalVerdictText">—</h2>
+            <p id="fusionStrategyText" class="muted-text">Strategy: —</p>
+          </div>
+          <span id="riskLevelBadge" class="risk-badge">SAFE</span>
+        </div>
+
+        <div class="meter-wrapper">
+          <div class="meter-header">
+            <span>Fused Threat Probability</span>
+            <strong id="fusedProbText">0.0%</strong>
+          </div>
+          <div class="meter-track">
+            <div id="fusedProbBar" class="meter-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="weightsContainer" class="weights-chips"></div>
+      </div>
+
+      <div class="panel conformal-card">
+        <div class="card-top">
+          <span class="section-label">Conformal Prediction Guarantee</span>
+          <span id="coverageBadge" class="coverage-badge">95% Coverage</span>
+        </div>
+
+        <div id="reviewAlert" class="review-alert hidden">
+          High Uncertainty Detected — Flagged for Human Analyst Review
+        </div>
+
+        <div class="conformal-body">
+          <div class="conformal-metric">
+            <span class="muted-text">Prediction Set</span>
+            <div id="predictionSetChips" class="set-chips"></div>
+          </div>
+          <div class="conformal-metric">
+            <span class="muted-text">Certainty Status</span>
+            <strong id="certaintyStatusText">—</strong>
+          </div>
+          <div class="conformal-metric">
+            <span class="muted-text">Confidence Margin</span>
+            <strong id="confidenceMarginText">—</strong>
+          </div>
+          <div class="conformal-metric">
+            <span class="muted-text">Calibration Threshold (q̂)</span>
+            <strong id="qHatText">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel xai-card">
+        <div class="card-top">
+          <span class="section-label">Unified Explainable AI (XAI) Evidence</span>
+          <span class="muted-text">Top Contributing Factors Across Active Modules</span>
+        </div>
+        <div id="xaiList" class="xai-list"></div>
+      </div>
+
+      <div class="panel breakdown-card">
+        <div class="card-top">
+          <span class="section-label">Individual Module Breakdown</span>
+          <span class="muted-text">Base Learner Outputs</span>
+        </div>
+        <div id="moduleCardsContainer" class="module-cards"></div>
+      </div>
+    </section>
+  </main>
+
+ <script src="js/api_client.js"></script>
+  <script src="js/xai_renderer.js"></script>
+</body>
+</html>

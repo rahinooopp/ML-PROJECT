@@ -3,8 +3,11 @@ import time
 import json
 import numpy as np
 import pandas as pd
-from model import NetworkThreatModel, RAW_COLUMNS, BASE_DIR
 
+try:
+    from .model import NetworkThreatModel, RAW_COLUMNS, BASE_DIR
+except ImportError:
+    from model import NetworkThreatModel, RAW_COLUMNS, BASE_DIR
 _engine = None
 
 
